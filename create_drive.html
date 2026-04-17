@@ -1,0 +1,15 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Create Placement Drive</h2>
+<div class="card card-soft p-4">
+    <form method="POST" class="row g-3">
+        <div class="col-md-6"><label class="form-label">Job Title</label><input class="form-control" name="title" required></div>
+        <div class="col-md-6"><label class="form-label">Application Deadline</label><input type="date" class="form-control" name="deadline" required></div>
+        <div class="col-12"><label class="form-label">Job Description</label><textarea class="form-control" rows="4" name="description" required></textarea></div>
+        <div class="col-md-6"><label class="form-label">Eligibility Criteria</label><input class="form-control" name="eligibility" required></div>
+        <div class="col-md-3"><label class="form-label">Location</label><input class="form-control" name="location"></div>
+        <div class="col-md-3"><label class="form-label">CTC</label><input class="form-control" name="ctc" placeholder="e.g. 8 LPA"></div>
+        <div class="col-12"><button class="btn btn-primary">Create Drive</button></div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Available Drives</h2>
+<div class="row g-3">
+{% for d in drives %}
+    <div class="col-md-6">
+        <div class="card card-soft h-100 p-3">
+            <h5>{{ d.job_title }}</h5>
+            <p class="text-muted mb-2">{{ d.company_name }}</p>
+            <p class="mb-1"><strong>Eligibility:</strong> {{ d.eligibility }}</p>
+            <p class="mb-1"><strong>Deadline:</strong> {{ d.deadline }}</p>
+            <p class="mb-1"><strong>Location:</strong> {{ d.location or '-' }} | <strong>CTC:</strong> {{ d.ctc or '-' }}</p>
+            <p class="small text-muted">{{ d.job_description }}</p>
+            {% if d.is_expired %}
+                <span class="badge bg-danger">Deadline Passed</span>
+            {% elif d.already_applied %}
+                <span class="badge bg-success">Already Applied</span>
+            {% else %}
+                <form method="POST" action="{{ url_for('apply_drive', drive_id=d.id) }}">
+                    <button class="btn btn-primary btn-sm">Apply</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+{% else %}
+    <p class="text-muted">No approved drives available.</p>
+{% endfor %}
+</div>
+{% endblock %}

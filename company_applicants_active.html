@@ -1,0 +1,31 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Applicants - {{ drive.job_title }}</h2>
+<div class="card card-soft p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Student</th><th>Email</th><th>Contact</th><th>Resume</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody>
+            {% for a in applicants %}
+                <tr>
+                    <td>{{ a.name or '-' }}</td><td>{{ a.email }}</td><td>{{ a.contact or '-' }}</td><td>{{ a.resume_path or '-' }}</td>
+                    <td>{{ a.status }}</td>
+                    <td>
+                        <form class="d-flex gap-2" method="POST" action="{{ url_for('company_application_update', app_id=a.id) }}">
+                            <select class="form-select form-select-sm" name="status">
+                                {% for s in ['Applied','Shortlisted','Selected','Rejected'] %}
+                                    <option value="{{ s }}" {% if a.status==s %}selected{% endif %}>{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn btn-sm btn-primary">Save</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-center text-muted">No applicants yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

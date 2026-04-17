@@ -1,0 +1,17 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Admin Dashboard</h2>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card card-soft p-3"><div>Total Students</div><div class="stat-value">{{ stats.students }}</div></div></div>
+    <div class="col-md-4"><div class="card card-soft p-3"><div>Total Companies</div><div class="stat-value">{{ stats.companies }}</div></div></div>
+    <div class="col-md-4"><div class="card card-soft p-3"><div>Total Drives</div><div class="stat-value">{{ stats.drives }}</div></div></div>
+    <div class="col-md-4"><div class="card card-soft p-3"><div>Total Applications</div><div class="stat-value">{{ stats.applications }}</div></div></div>
+    <div class="col-md-4"><div class="card card-soft p-3"><div>Pending Companies</div><div class="stat-value">{{ stats.pending_companies }}</div></div></div>
+    <div class="col-md-4"><div class="card card-soft p-3"><div>Pending Drives</div><div class="stat-value">{{ stats.pending_drives }}</div></div></div>
+</div>
+<div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{{ url_for('admin_companies') }}">Review Companies</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin_drives') }}">Review Drives</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin_students') }}">Manage Students</a>
+</div>
+{% endblock %}

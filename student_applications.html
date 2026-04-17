@@ -1,0 +1,24 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">My Applications</h2>
+<div class="card card-soft p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Drive</th><th>Company</th><th>Status</th><th>Applied On</th><th>Deadline</th></tr></thead>
+            <tbody>
+            {% for a in applications %}
+                <tr>
+                    <td>{{ a.job_title }}</td>
+                    <td>{{ a.company_name or a.company_email }}</td>
+                    <td>{{ a.status }}</td>
+                    <td>{{ a.applied_on }}</td>
+                    <td>{{ a.deadline }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="text-center text-muted">No applications found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

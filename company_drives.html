@@ -1,0 +1,29 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">My Drives</h2>
+    <a class="btn btn-primary" href="{{ url_for('create_drive') }}">Create Drive</a>
+</div>
+<div class="card card-soft p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Title</th><th>Status</th><th>Deadline</th><th>Applicants</th><th>Actions</th></tr></thead>
+            <tbody>
+            {% for d in drives %}
+                <tr>
+                    <td>{{ d.job_title }}</td><td>{{ d.status }}</td><td>{{ d.deadline }}</td><td>{{ d.applicants_count }}</td>
+                    <td class="d-flex gap-1 flex-wrap">
+                        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_drive', drive_id=d.id) }}">Edit</a>
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('company_applicants_active', drive_id=d.id) }}">Applicants</a>
+                        <form method="POST" action="{{ url_for('close_drive', drive_id=d.id) }}"><button class="btn btn-sm btn-warning">Close</button></form>
+                        <form method="POST" action="{{ url_for('delete_drive', drive_id=d.id) }}" onsubmit="return confirm('Delete this drive?')"><button class="btn btn-sm btn-danger">Delete</button></form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" class="text-center text-muted">No drives created.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

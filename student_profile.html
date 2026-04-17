@@ -1,0 +1,12 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Student Profile</h2>
+<div class="card card-soft p-4">
+    <form method="POST" class="row g-3">
+        <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" name="name" value="{{ student.name or '' }}" required></div>
+        <div class="col-md-6"><label class="form-label">Contact</label><input class="form-control" name="contact" value="{{ student.contact or '' }}" required></div>
+        <div class="col-12"><label class="form-label">Resume Path/Link</label><input class="form-control" name="resume_path" value="{{ student.resume_path or '' }}"></div>
+        <div class="col-12"><button class="btn btn-primary">Save</button></div>
+    </form>
+</div>
+{% endblock %}
